@@ -50,6 +50,12 @@ If you want CPU-only:
 python inference_telugu_ocr.py path\\to\\manuscript.jpg --output transcription.txt --cpu
 ```
 
+For a single handwritten line image, use recognition-only mode (usually cleaner output):
+
+```powershell
+python inference_telugu_ocr.py path\\to\\line_image.jpg --output transcription.txt --single-line
+```
+
 Optional: skip model host connectivity checks at startup:
 
 ```powershell

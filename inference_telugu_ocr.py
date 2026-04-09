@@ -5,6 +5,8 @@ import sys
 from pathlib import Path
 from typing import Any
 
+import cv2
+import numpy as np
 
 def _configure_windows_dll_paths() -> None:
     if os.name != "nt" or not hasattr(os, "add_dll_directory"):
@@ -76,9 +78,48 @@ def _run_ocr_engine(ocr: PaddleOCR, image_path: Path) -> Any:
     raise RuntimeError("Installed PaddleOCR object has neither 'ocr' nor 'predict' method.")
 
 
+def _prepare_single_line_image(image_path: Path) -> np.ndarray:
+    image = cv2.imread(str(image_path))
+    if image is None:
+        raise RuntimeError(f"Could not load image for preprocessing: {image_path}")
+
+    gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+    upscaled = cv2.resize(gray, None, fx=2.0, fy=2.0, interpolation=cv2.INTER_CUBIC)
+    denoised = cv2.bilateralFilter(upscaled, 7, 45, 45)
+    _, binary = cv2.threshold(denoised, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+    return cv2.cvtColor(binary, cv2.COLOR_GRAY2BGR)
+
+
+def _run_ocr_single_line(ocr: PaddleOCR, image_path: Path) -> Any:
+    processed = _prepare_single_line_image(image_path)
+    if hasattr(ocr, "ocr"):
+        return ocr.ocr(processed, det=False, rec=True, cls=False)
+    if hasattr(ocr, "predict"):
+        return ocr.predict(processed)
+    raise RuntimeError("Installed PaddleOCR object has neither 'ocr' nor 'predict' method.")
+
+
 def _extract_lines(result: Any):
     lines = []
     if not result:
+        return lines
+
+    # Recognition-only output format:
+    # [[("text", confidence)], ...]
+    if (
+        isinstance(result, list)
+        and result
+        and isinstance(result[0], list)
+        and result[0]
+        and isinstance(result[0][0], tuple)
+        and len(result[0][0]) >= 2
+    ):
+        for row in result:
+            for item in row:
+                text = str(item[0]).strip()
+                if not text:
+                    continue
+                lines.append((text, float(item[1])))
         return lines
 
     # Newer outputs can be list[dict] with rec_texts/rec_scores.
@@ -108,12 +149,15 @@ def _extract_lines(result: Any):
     return lines
 
 
-def run_ocr(image_path: Path, use_gpu: bool = True):
+def run_ocr(image_path: Path, use_gpu: bool = True, single_line: bool = False):
     if not image_path.exists() or not image_path.is_file():
         raise FileNotFoundError(f"Image file not found: {image_path}")
 
     ocr = _build_ocr(use_gpu=use_gpu)
-    result = _run_ocr_engine(ocr, image_path)
+    if single_line:
+        result = _run_ocr_single_line(ocr, image_path)
+    else:
+        result = _run_ocr_engine(ocr, image_path)
     return _extract_lines(result)
 
 
@@ -138,12 +182,17 @@ def main():
         action="store_true",
         help="Fail instead of falling back to CPU when GPU inference is unavailable",
     )
+    parser.add_argument(
+        "--single-line",
+        action="store_true",
+        help="Use recognition-only mode for a single handwritten text line image",
+    )
 
     args = parser.parse_args()
     use_gpu = not args.cpu
 
     try:
-        lines = run_ocr(args.image, use_gpu=use_gpu)
+        lines = run_ocr(args.image, use_gpu=use_gpu, single_line=args.single_line)
     except Exception as exc:
         if use_gpu and not args.strict_gpu:
             print(
@@ -152,7 +201,7 @@ def main():
                 file=sys.stderr,
             )
             try:
-                lines = run_ocr(args.image, use_gpu=False)
+                lines = run_ocr(args.image, use_gpu=False, single_line=args.single_line)
             except Exception as fallback_exc:
                 print(f"OCR failed on CPU fallback: {fallback_exc}", file=sys.stderr)
                 sys.exit(1)
