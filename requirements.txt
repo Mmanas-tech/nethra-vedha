@@ -1,0 +1,4 @@
+paddleocr==2.8.1
+# Install the correct PaddlePaddle build separately for your machine:
+# CPU example: pip install paddlepaddle
+# GPU example: pip install paddlepaddle-gpu
