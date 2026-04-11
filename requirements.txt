@@ -1,0 +1,7 @@
+paddleocr==2.8.1
+fastapi>=0.115.0
+uvicorn>=0.30.0
+python-multipart>=0.0.9
+# Install the correct PaddlePaddle build separately for your machine:
+# CPU example: pip install paddlepaddle
+# GPU example: pip install paddlepaddle-gpu
