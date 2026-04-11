@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NETHRA-VEDHA — AI Manuscript Transcription</title>
+  <meta name="description" content="Experience heritage translation through intelligent OCR workflows inspired by archival labs. AI-powered manuscript transcription for Devanagari, Grantha, and Palm Leaf manuscripts." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="/images/logo.png" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <!-- ===== LOADING OVERLAY ===== -->
+  <div id="loading-overlay" class="loading-overlay">
+    <div class="loading-content">
+      <div class="loading-logo-wrap">
+        <img src="/images/logo.png" alt="Nethra-Vedha Logo" class="loading-logo" />
+        <h1 class="loading-brand">NETHRA-VEDHA</h1>
+        <p class="loading-subtitle">AI Manuscript Transcription</p>
+      </div>
+      <div class="loading-bar-container">
+        <div class="loading-bar" id="loading-bar"></div>
+      </div>
+      <p class="loading-percent" id="loading-percent">Loading 0%</p>
+      <div class="loading-particles" id="loading-particles"></div>
+    </div>
+  </div>
+
+  <!-- ===== PAGE 1: LANDING ===== -->
+  <div id="page-landing" class="page active-page">
+
+    <!-- STICKY NAVBAR -->
+    <nav id="navbar" class="navbar">
+      <div class="nav-inner">
+        <a href="#" class="nav-logo">
+          <img src="/images/logo.png" alt="Logo" class="nav-logo-img" />
+          <span class="nav-logo-text">NETHRA-VEDHA</span>
+        </a>
+        <div class="nav-links" id="nav-links">
+          <a href="#about" class="nav-link">About</a>
+          <a href="#workflow" class="nav-link">Workflow</a>
+          <a href="#benefits" class="nav-link">Benefits</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </div>
+        <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero-section">
+      <div class="hero-bg-container">
+        <div class="hero-bg-image active" id="hero-bg-1" style="background-image: url('/images/manuscript-devanagari.png')"></div>
+        <div class="hero-bg-image" id="hero-bg-2" style="background-image: url('/images/manuscript-grantha.png')"></div>
+        <div class="hero-bg-image" id="hero-bg-3" style="background-image: url('/images/manuscript-palmleaf.png')"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-grain"></div>
+      </div>
+
+      <!-- Parallax scroll indicator -->
+      <div class="parallax-depth" id="parallax-depth"></div>
+
+      <div class="hero-content">
+        <div class="hero-left">
+          <img src="/images/logo.png" alt="Nethra-Vedha" class="hero-logo" />
+          <h1 class="hero-title" id="hero-title">NETHRA-VEDHA</h1>
+          <p class="hero-subtitle" id="hero-subtitle">AI Manuscript Transcription</p>
+          <p class="hero-desc" id="hero-desc">Experience heritage translation through intelligent OCR workflows inspired by archival labs.</p>
+          <div class="hero-cta-group">
+            <button class="btn btn-solid" id="btn-upload">
+              <span class="btn-icon">⬆</span> Upload Manuscript
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="variant-nav">
+            <button class="variant-btn active" data-variant="0" id="variant-btn-0">
+              <span class="variant-index">01</span>
+              <span class="variant-line"></span>
+            </button>
+            <button class="variant-btn" data-variant="1" id="variant-btn-1">
+              <span class="variant-index">02</span>
+              <span class="variant-line"></span>
+            </button>
+            <button class="variant-btn" data-variant="2" id="variant-btn-2">
+              <span class="variant-index">03</span>
+              <span class="variant-line"></span>
+            </button>
+          </div>
+          <div class="variant-label" id="variant-label">
+            <span class="variant-name">Devanagari</span>
+            <span class="variant-type">Manuscripts</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-indicator">
+        <div class="scroll-mouse">
+          <div class="scroll-wheel"></div>
+        </div>
+        <span>Scroll to explore</span>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="section about-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <span class="section-tag">About the Platform</span>
+          <h2 class="section-title">Bridging Centuries of<br><span class="text-accent">Written Heritage</span></h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-card reveal-card">
+            <div class="about-icon">📜</div>
+            <h3>Ancient Preservation</h3>
+            <p>Digitize fragile manuscripts before they deteriorate. Our AI reads scripts that have survived millennia, converting them into searchable, translatable text.</p>
+          </div>
+          <div class="about-card reveal-card">
+            <div class="about-icon">🔬</div>
+            <h3>Archival Precision</h3>
+            <p>Trained on thousands of manuscript samples, our OCR engine achieves remarkable accuracy across Devanagari, Grantha, and various palm-leaf writing systems.</p>
+          </div>
+          <div class="about-card reveal-card">
+            <div class="about-icon">🌐</div>
+            <h3>Global Accessibility</h3>
+            <p>Make ancient wisdom accessible worldwide. Transcriptions can be translated into multiple modern languages, opening doors for researchers across the globe.</p>
+          </div>
+          <div class="about-card reveal-card">
+            <div class="about-icon">⚡</div>
+            <h3>Lightning Fast</h3>
+            <p>Process complete manuscripts in seconds, not hours. Our pipeline is optimized for speed without sacrificing the accuracy that scholars demand.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKFLOW SECTION -->
+    <section id="workflow" class="section workflow-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <span class="section-tag">Transcription Pipeline</span>
+          <h2 class="section-title">How the <span class="text-accent">Magic Works</span></h2>
+          <p class="section-subtitle">A step-by-step look at our AI-powered manuscript transcription workflow</p>
+        </div>
+        <div class="workflow-timeline">
+          <div class="workflow-line"></div>
+          <div class="workflow-step reveal-card" data-step="1">
+            <div class="step-marker">
+              <span class="step-number">01</span>
+              <div class="step-pulse"></div>
+            </div>
+            <div class="step-content">
+              <h3>Upload & Detect</h3>
+              <p>Upload your manuscript image. Our system auto-detects the script type, orientation, and region of interest using computer vision.</p>
+            </div>
+          </div>
+          <div class="workflow-step reveal-card" data-step="2">
+            <div class="step-marker">
+              <span class="step-number">02</span>
+              <div class="step-pulse"></div>
+            </div>
+            <div class="step-content">
+              <h3>Pre-Process & Enhance</h3>
+              <p>AI-driven image enhancement removes noise, corrects warping, and optimizes contrast to prepare the manuscript for OCR.</p>
+            </div>
+          </div>
+          <div class="workflow-step reveal-card" data-step="3">
+            <div class="step-marker">
+              <span class="step-number">03</span>
+              <div class="step-pulse"></div>
+            </div>
+            <div class="step-content">
+              <h3>OCR Recognition</h3>
+              <p>Our deep learning model, trained on thousands of historical documents, recognizes characters with high accuracy across multiple scripts.</p>
+            </div>
+          </div>
+          <div class="workflow-step reveal-card" data-step="4">
+            <div class="step-marker">
+              <span class="step-number">04</span>
+              <div class="step-pulse"></div>
+            </div>
+            <div class="step-content">
+              <h3>Post-Process & Translate</h3>
+              <p>Contextual language models refine the raw OCR output, correct ambiguities, and provide optional translation into modern languages.</p>
+            </div>
+          </div>
+          <div class="workflow-step reveal-card" data-step="5">
+            <div class="step-marker">
+              <span class="step-number">05</span>
+              <div class="step-pulse"></div>
+            </div>
+            <div class="step-content">
+              <h3>Export & Archive</h3>
+              <p>Download your transcription as plain text, PDF, or structured XML. Integration with digital archive systems is also supported.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFITS SECTION -->
+    <section id="benefits" class="section benefits-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <span class="section-tag">Why NETHRA-VEDHA</span>
+          <h2 class="section-title">Preserve. Digitize. <span class="text-accent">Discover.</span></h2>
+        </div>
+        <div class="benefits-grid">
+          <div class="benefit-card reveal-card">
+            <div class="benefit-number">01</div>
+            <h3>Cultural Preservation</h3>
+            <p>Safeguard irreplaceable manuscripts from the ravages of time. Create permanent digital records of humanity's written heritage.</p>
+            <div class="benefit-glow"></div>
+          </div>
+          <div class="benefit-card reveal-card">
+            <div class="benefit-number">02</div>
+            <h3>Research Acceleration</h3>
+            <p>Enable scholars to search, cross-reference, and analyze vast manuscript collections in seconds instead of years.</p>
+            <div class="benefit-glow"></div>
+          </div>
+          <div class="benefit-card reveal-card">
+            <div class="benefit-number">03</div>
+            <h3>Universal Accessibility</h3>
+            <p>Break language barriers with multi-lingual translation. Make ancient knowledge available to students and researchers worldwide.</p>
+            <div class="benefit-glow"></div>
+          </div>
+          <div class="benefit-card reveal-card">
+            <div class="benefit-number">04</div>
+            <h3>Institutional Support</h3>
+            <p>Purpose-built for universities, museums, and libraries. Batch processing and API integration for large-scale digitization projects.</p>
+            <div class="benefit-glow"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <img src="/images/logo.png" alt="Logo" class="footer-logo" />
+          <span class="footer-name">NETHRA-VEDHA</span>
+        </div>
+        <p class="footer-copy">© 2026 NETHRA-VEDHA. Preserving Heritage Through Technology.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===== PAGE 2: PROCESSING ===== -->
+  <div id="page-processing" class="page">
+    <div class="processing-container">
+      <div class="processing-bg-grid"></div>
+      <div class="processing-header">
+        <img src="/images/logo.png" alt="Logo" class="processing-logo" />
+        <h2>Processing Manuscript</h2>
+        <p class="processing-filename" id="processing-filename">manuscript_image.png</p>
+      </div>
+
+      <div class="processing-visual">
+        <div class="processing-orb" id="processing-orb">
+          <div class="orb-ring orb-ring-1"></div>
+          <div class="orb-ring orb-ring-2"></div>
+          <div class="orb-ring orb-ring-3"></div>
+          <div class="orb-core">
+            <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+              <path d="M30 5 L55 30 L30 55 L5 30 Z" stroke="var(--saffron)" stroke-width="2" fill="none" opacity="0.5"/>
+              <circle cx="30" cy="30" r="12" stroke="var(--saffron)" stroke-width="1.5" fill="none"/>
+              <circle cx="30" cy="30" r="4" fill="var(--saffron)"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="processing-steps" id="processing-steps">
+        <div class="proc-step" data-proc="0">
+          <div class="proc-step-icon">
+            <div class="proc-spinner"></div>
+          </div>
+          <div class="proc-step-info">
+            <span class="proc-step-title">Analyzing Image Structure</span>
+            <span class="proc-step-desc">Detecting page boundaries and layout regions...</span>
+          </div>
+          <span class="proc-step-status">Pending</span>
+        </div>
+        <div class="proc-step" data-proc="1">
+          <div class="proc-step-icon">
+            <div class="proc-spinner"></div>
+          </div>
+          <div class="proc-step-info">
+            <span class="proc-step-title">Script Detection</span>
+            <span class="proc-step-desc">Identifying writing system and character set...</span>
+          </div>
+          <span class="proc-step-status">Pending</span>
+        </div>
+        <div class="proc-step" data-proc="2">
+          <div class="proc-step-icon">
+            <div class="proc-spinner"></div>
+          </div>
+          <div class="proc-step-info">
+            <span class="proc-step-title">Image Enhancement</span>
+            <span class="proc-step-desc">Noise removal, contrast optimization, de-warping...</span>
+          </div>
+          <span class="proc-step-status">Pending</span>
+        </div>
+        <div class="proc-step" data-proc="3">
+          <div class="proc-step-icon">
+            <div class="proc-spinner"></div>
+          </div>
+          <div class="proc-step-info">
+            <span class="proc-step-title">OCR Engine Processing</span>
+            <span class="proc-step-desc">Running deep learning character recognition model...</span>
+          </div>
+          <span class="proc-step-status">Pending</span>
+        </div>
+        <div class="proc-step" data-proc="4">
+          <div class="proc-step-icon">
+            <div class="proc-spinner"></div>
+          </div>
+          <div class="proc-step-info">
+            <span class="proc-step-title">Language Model Refinement</span>
+            <span class="proc-step-desc">Contextual correction and translation preparation...</span>
+          </div>
+          <span class="proc-step-status">Pending</span>
+        </div>
+        <div class="proc-step" data-proc="5">
+          <div class="proc-step-icon">
+            <div class="proc-spinner"></div>
+          </div>
+          <div class="proc-step-info">
+            <span class="proc-step-title">Generating Output</span>
+            <span class="proc-step-desc">Compiling transcription with confidence scores...</span>
+          </div>
+          <span class="proc-step-status">Pending</span>
+        </div>
+      </div>
+
+      <div class="processing-progress">
+        <div class="processing-bar-track">
+          <div class="processing-bar-fill" id="processing-bar-fill"></div>
+        </div>
+        <span class="processing-percent" id="processing-percent">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PAGE 3: RESULTS ===== -->
+  <div id="page-results" class="page">
+    <nav class="results-nav">
+      <div class="nav-inner">
+        <a href="#" class="nav-logo" id="results-back-btn">
+          <span class="back-arrow">←</span>
+          <img src="/images/logo.png" alt="Logo" class="nav-logo-img" />
+          <span class="nav-logo-text">NETHRA-VEDHA</span>
+        </a>
+        <div class="results-actions">
+          <button class="btn btn-outline btn-sm" id="btn-new-upload">New Upload</button>
+          <button class="btn btn-solid btn-sm" id="btn-download">⬇ Download</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- API Error Notice (hidden by default) -->
+    <div class="api-error-notice" id="api-error-notice" style="display:none">
+      <span class="error-icon">⚠</span>
+      <span class="error-msg">Backend unavailable. Showing demo data.</span>
+      <button class="error-dismiss" onclick="this.parentElement.style.display='none'">✕</button>
+    </div>
+
+    <div class="results-container">
+      <div class="results-split">
+        <!-- LEFT: Uploaded Image -->
+        <div class="results-panel results-image-panel">
+          <div class="panel-header">
+            <h3>Original Manuscript</h3>
+            <div class="panel-tools">
+              <button class="tool-btn" id="btn-zoom-in" title="Zoom In">+</button>
+              <button class="tool-btn" id="btn-zoom-out" title="Zoom Out">−</button>
+              <button class="tool-btn" id="btn-zoom-fit" title="Fit">⬜</button>
+            </div>
+          </div>
+          <div class="image-viewport" id="image-viewport">
+            <div class="image-grid">
+              <div class="image-cell" id="original-cell">
+                <span class="image-label">Original</span>
+                <img id="result-image" src="/images/manuscript-devanagari.png" alt="Uploaded manuscript" class="result-img" />
+              </div>
+              <div class="image-cell image-cell-empty" id="overlay-cell">
+                <span class="image-label">Overlay</span>
+                <div class="image-placeholder" id="overlay-placeholder">Overlay not available</div>
+                <img id="overlay-image" src="" alt="OCR overlay" class="result-img" />
+              </div>
+              <div class="image-cell image-cell-empty" id="preprocessed-cell">
+                <span class="image-label">Preprocessed</span>
+                <div class="image-placeholder" id="preprocessed-placeholder">Preprocessed not available</div>
+                <img id="preprocessed-image" src="" alt="Preprocessed manuscript" class="result-img" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Transcription -->
+        <div class="results-panel results-text-panel">
+          <div class="panel-header">
+            <h3>Transcription</h3>
+            <div class="language-selector">
+              <span class="language-label">Language:</span>
+              <div class="language-toggle" role="tablist" aria-label="Transcription language switch">
+                <button class="lang-toggle-btn active" id="lang-toggle-telugu" data-lang="telugu" role="tab" aria-selected="true">Telugu</button>
+              </div>
+            </div>
+          </div>
+          <div class="transcription-body" id="transcription-body">
+            <div class="transcription-text" id="transcription-text"></div>
+          </div>
+          <div class="transcription-meta">
+            <div class="meta-item">
+              <span class="meta-label">Script Detected</span>
+              <span class="meta-value" id="meta-script">Devanagari</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Confidence</span>
+              <span class="meta-value" id="meta-confidence">96.4%</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Characters</span>
+              <span class="meta-value" id="meta-chars">1,247</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Processing Time</span>
+              <span class="meta-value" id="meta-time">3.2s</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden file input -->
+  <input type="file" id="file-input" accept="image/*" style="display:none" />
+
+  <script type="module" src="/main.js"></script>
+</body>
+</html>

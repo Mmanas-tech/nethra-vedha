@@ -39,6 +39,10 @@ Thumbs.db
 
 # Generated OCR outputs
 transcription*.txt
+outputs/
+*.json
+*_preprocessed.png
+*_line_overlay.png
 
 # Notebook checkpoints
 .ipynb_checkpoints/
